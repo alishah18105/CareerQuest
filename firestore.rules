@@ -1,0 +1,156 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function validApplicationData() {
+      return request.resource.data.company is string
+        && request.resource.data.company.size() > 0
+        && request.resource.data.company.size() <= 140
+        && request.resource.data.role is string
+        && request.resource.data.role.size() > 0
+        && request.resource.data.role.size() <= 180
+        && request.resource.data.status in ['saved', 'applied', 'screening', 'interview', 'offer', 'rejected'];
+    }
+
+    function validConversationData() {
+      return request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 140
+        && request.resource.data.contextMode in ['general', 'pipeline', 'application']
+        && (!('contextAppId' in request.resource.data) || request.resource.data.contextAppId is string)
+        && (!('messageCount' in request.resource.data) || (request.resource.data.messageCount is int && request.resource.data.messageCount >= 0));
+    }
+
+    function validConversationMessageData() {
+      return request.resource.data.role in ['user', 'assistant']
+        && request.resource.data.content is string
+        && request.resource.data.content.size() > 0
+        && request.resource.data.content.size() <= 20000
+        && (!('toolId' in request.resource.data) || request.resource.data.toolId is string)
+        && (!('modelUsed' in request.resource.data) || request.resource.data.modelUsed is string);
+    }
+
+    function validResumeAnalysisData() {
+      return request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 140
+        && request.resource.data.resumeDisplayName is string
+        && request.resource.data.resumeDisplayName.size() > 0
+        && request.resource.data.resumeDisplayName.size() <= 140
+        && request.resource.data.analysisType in ['job-match', 'general-review']
+        && (!('targetCompany' in request.resource.data) || (request.resource.data.targetCompany is string && request.resource.data.targetCompany.size() <= 140))
+        && (!('targetRole' in request.resource.data) || (request.resource.data.targetRole is string && request.resource.data.targetRole.size() <= 180))
+        && (!('associatedAppId' in request.resource.data) || (request.resource.data.associatedAppId is string && request.resource.data.associatedAppId.size() <= 120))
+        && (!('modelUsed' in request.resource.data) || (request.resource.data.modelUsed is string && request.resource.data.modelUsed.size() <= 80))
+        && request.resource.data.results is map
+        && request.resource.data.results.summary is string
+        && request.resource.data.results.summary.size() > 0
+        && request.resource.data.results.summary.size() <= 4000
+        && request.resource.data.results.readabilityAssessment is string
+        && request.resource.data.results.readabilityAssessment.size() > 0
+        && request.resource.data.results.matchingSkills is list
+        && request.resource.data.results.matchingSkills.size() <= 20
+        && request.resource.data.results.missingSkills is list
+        && request.resource.data.results.missingSkills.size() <= 20
+        && request.resource.data.results.improvementSuggestions is list
+        && request.resource.data.results.improvementSuggestions.size() <= 10
+        && (
+          (request.resource.data.analysisType == 'general-review' && request.resource.data.results.compatibilityScore == null)
+          || (
+            request.resource.data.analysisType == 'job-match'
+            && request.resource.data.results.compatibilityScore is int
+            && request.resource.data.results.compatibilityScore >= 0
+            && request.resource.data.results.compatibilityScore <= 100
+          )
+        )
+        && !('rawResumeText' in request.resource.data)
+        && !('resumeText' in request.resource.data)
+        && !('pdfData' in request.resource.data);
+    }
+
+    function validUserProfileData() {
+      return !('rawResumeText' in request.resource.data)
+        && !('resumeText' in request.resource.data)
+        && !('pdfData' in request.resource.data)
+        && !('password' in request.resource.data)
+        && (!('name' in request.resource.data) || (request.resource.data.name is string && request.resource.data.name.size() <= 140))
+        && (!('bio' in request.resource.data) || (request.resource.data.bio is string && request.resource.data.bio.size() <= 1000))
+        && (!('dailyTarget' in request.resource.data) || (request.resource.data.dailyTarget is int && request.resource.data.dailyTarget >= 1 && request.resource.data.dailyTarget <= 25))
+        && (!('weeklyTarget' in request.resource.data) || (request.resource.data.weeklyTarget is int && request.resource.data.weeklyTarget >= 1 && request.resource.data.weeklyTarget <= 100))
+        && (!('gamificationBaselineXp' in request.resource.data) || (request.resource.data.gamificationBaselineXp is int && request.resource.data.gamificationBaselineXp >= 0 && request.resource.data.gamificationBaselineXp <= 1000000))
+        && (!('gamificationAppFloorXp' in request.resource.data) || (request.resource.data.gamificationAppFloorXp is int && request.resource.data.gamificationAppFloorXp >= 0 && request.resource.data.gamificationAppFloorXp <= 1000000));
+    }
+
+    // User profile and preferences document
+    match /users/{userId} {
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId) && validUserProfileData();
+
+      // User-isolated job applications subcollection
+      match /applications/{applicationId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && validApplicationData();
+        allow update: if isOwner(userId) && validApplicationData();
+        allow delete: if isOwner(userId);
+      }
+
+      // User-isolated AI Career Coach conversations & messages
+      match /conversations/{conversationId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) && validConversationData();
+        allow delete: if isOwner(userId);
+
+        match /messages/{messageId} {
+          allow read: if isOwner(userId);
+          allow create, update: if isOwner(userId) && validConversationMessageData();
+          allow delete: if isOwner(userId);
+        }
+      }
+
+      // User-isolated saved Resume Lab reports (metadata + validated AI findings only)
+      match /resumeAnalyses/{analysisId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) && validResumeAnalysisData();
+        allow delete: if isOwner(userId);
+      }
+
+      // User-isolated immutable gamification activity & quest events
+      match /gamificationEvents/{eventId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && request.resource.data.eventId == eventId
+          && request.resource.data.type in ['resume_analysis', 'career_prep', 'daily_quest', 'weekly_quest', 'achievement_seen']
+          && request.resource.data.source in ['auto', 'manual']
+          && request.resource.data.dateIso is string
+          && request.resource.data.dateIso.matches('^\\d{4}-\\d{2}-\\d{2}$')
+          && request.resource.data.title is string
+          && request.resource.data.title.size() > 0
+          && request.resource.data.title.size() <= 140
+          && request.resource.data.xp is int
+          && request.resource.data.xp >= 0
+          && (
+            (request.resource.data.type == 'achievement_seen' && request.resource.data.xp == 0)
+            || (request.resource.data.type == 'career_prep' && request.resource.data.xp <= 15)
+            || (request.resource.data.type in ['resume_analysis', 'daily_quest'] && request.resource.data.xp <= 25)
+            || (request.resource.data.type == 'weekly_quest' && request.resource.data.xp <= 100)
+          );
+        allow update: if false;
+        allow delete: if isOwner(userId);
+      }
+    }
+
+    // Deny all other paths by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

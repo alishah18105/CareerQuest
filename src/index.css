@@ -1,0 +1,257 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  :root {
+    /* Core Brand Tokens */
+    --cq-brand: #6d4aff;
+    --cq-brand-hover: #5b37eb;
+    --cq-brand-deep: #4325b8;
+    --cq-brand-soft: #eee9ff;
+    --cq-brand-border: rgba(109, 74, 255, 0.24);
+    --cq-focus-ring: rgba(109, 74, 255, 0.32);
+
+    /* Surface & Text Tokens (Light Theme) */
+    --cq-bg: #f7f8fc;
+    --cq-surface: #ffffff;
+    --cq-elevated: #f1f3f9;
+    --cq-surface-subtle: #f1f3f9;
+    --cq-text: #171c2e;
+    --cq-text-secondary: #64748b;
+    --cq-text-muted: #7c8599;
+    --cq-border: #e5e7ef;
+    --cq-border-strong: #d5d9e6;
+
+    /* Semantic Status Tokens */
+    --cq-success: #059669;
+    --cq-success-soft: #ecfdf5;
+    --cq-success-border: #a7f3d0;
+    --cq-warning: #d97706;
+    --cq-warning-soft: #fffbeb;
+    --cq-warning-border: #fde68a;
+    --cq-error: #e11d48;
+    --cq-error-soft: #fff1f2;
+    --cq-error-border: #fecdd3;
+    --cq-info: #6d4aff;
+    --cq-info-soft: #eee9ff;
+    --cq-info-border: #d8ceff;
+
+    /* Application Pipeline Stage Tokens */
+    --cq-stage-saved: #64748b;
+    --cq-stage-applied: #6d4aff;
+    --cq-stage-screening: #d97706;
+    --cq-stage-interview: #2563eb;
+    --cq-stage-offer: #059669;
+    --cq-stage-rejected: #e11d48;
+
+    /* Shape & Elevation Tokens */
+    --cq-radius-sm: 0.5rem;
+    --cq-radius-md: 0.75rem;
+    --cq-radius-lg: 1rem;
+    --cq-shadow-xs: 0 1px 2px rgba(23, 28, 46, 0.04);
+    --cq-shadow-card: 0 1px 2px rgba(23, 28, 46, 0.04), 0 1px 1px rgba(23, 28, 46, 0.02);
+    --cq-shadow-hover: 0 10px 26px rgba(67, 37, 184, 0.08);
+    --cq-shadow-overlay: 0 18px 40px rgba(23, 28, 46, 0.14);
+  }
+
+  .dark {
+    /* Core Brand Tokens (Dark Theme) */
+    --cq-brand: #7d5eff;
+    --cq-brand-hover: #8e73ff;
+    --cq-brand-deep: #9678ff;
+    --cq-brand-soft: rgba(150, 120, 255, 0.14);
+    --cq-brand-border: rgba(150, 120, 255, 0.3);
+    --cq-focus-ring: rgba(150, 120, 255, 0.36);
+
+    /* Surface & Text Tokens (Dark Theme) */
+    --cq-bg: #0f111b;
+    --cq-surface: #191d2b;
+    --cq-elevated: #222738;
+    --cq-surface-subtle: #222738;
+    --cq-text: #f1f5f9;
+    --cq-text-secondary: #a1a8ba;
+    --cq-text-muted: #7e869b;
+    --cq-border: #2c3144;
+    --cq-border-strong: #394058;
+
+    /* Semantic Status Tokens (Dark Theme) */
+    --cq-success: #34d399;
+    --cq-success-soft: rgba(16, 185, 129, 0.14);
+    --cq-success-border: rgba(52, 211, 153, 0.28);
+    --cq-warning: #fbbf24;
+    --cq-warning-soft: rgba(245, 158, 11, 0.14);
+    --cq-warning-border: rgba(251, 191, 36, 0.28);
+    --cq-error: #fb7185;
+    --cq-error-soft: rgba(244, 63, 94, 0.14);
+    --cq-error-border: rgba(251, 113, 133, 0.28);
+    --cq-info: #9678ff;
+    --cq-info-soft: rgba(150, 120, 255, 0.14);
+    --cq-info-border: rgba(150, 120, 255, 0.3);
+
+    /* Application Pipeline Stage Tokens */
+    --cq-stage-saved: #94a3b8;
+    --cq-stage-applied: #9678ff;
+    --cq-stage-screening: #fbbf24;
+    --cq-stage-interview: #60a5fa;
+    --cq-stage-offer: #34d399;
+    --cq-stage-rejected: #fb7185;
+
+    /* Elevation Tokens */
+    --cq-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --cq-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28);
+    --cq-shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.38);
+    --cq-shadow-overlay: 0 20px 44px rgba(0, 0, 0, 0.52);
+  }
+
+  html,
+  body {
+    font-family: var(--font-body);
+    background-color: var(--cq-bg);
+    color: var(--cq-text);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-sans);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--cq-brand);
+    outline-offset: 2px;
+  }
+}
+
+/* Standardized Typography Scale Helpers */
+.cq-page-title {
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--cq-text);
+}
+
+.cq-section-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--cq-text);
+}
+
+.cq-card-title {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--cq-text);
+}
+
+.cq-stat-value {
+  font-family: var(--font-sans);
+  font-size: 1.75rem;
+  line-height: 2.125rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  color: var(--cq-text);
+}
+
+.cq-label {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  color: var(--cq-text);
+}
+
+.cq-caption {
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  color: var(--cq-text-secondary);
+}
+
+.cq-kanban-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(224px, 1fr));
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+@media (min-width: 640px) {
+  .cq-kanban-grid {
+    grid-template-columns: repeat(6, minmax(188px, 1fr));
+    gap: 0.875rem;
+  }
+}
+
+.cq-kanban-scroll {
+  overflow-x: auto;
+  overflow-y: visible;
+  overscroll-behavior-x: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: auto;
+  scrollbar-color: rgba(109, 74, 255, 0.36) var(--cq-elevated);
+}
+
+.cq-kanban-scroll::-webkit-scrollbar {
+  height: 9px;
+}
+
+.cq-kanban-scroll::-webkit-scrollbar-track {
+  background: var(--cq-elevated);
+  border-radius: 9999px;
+}
+
+.cq-kanban-scroll::-webkit-scrollbar-thumb {
+  background: rgba(109, 74, 255, 0.38);
+  border-radius: 9999px;
+  border: 2px solid var(--cq-elevated);
+}
+
+.cq-kanban-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(109, 74, 255, 0.6);
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.42);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
