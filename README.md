@@ -1,102 +1,105 @@
-# CareerQuest 2.0
+<div align="center">
 
-**Track. Improve. Achieve.**
+# CareerQuest
 
-An AI-powered career management platform that helps job seekers organize applications, improve their resumes, prepare for interviews, and build consistent career momentum.
+### Track. Improve. Achieve.
 
-[**Explore the live application**](https://careerquest-1b3cb.web.app/) · **Interactive Guest Demo — no registration required**
+**Your all-in-one AI-powered career management workspace.**
 
-![React](https://img.shields.io/badge/React-61DAFB?style=flat&logo=react&logoColor=black)
-![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat&logo=firebase&logoColor=black)
-![Google Gemini](https://img.shields.io/badge/Google%20Gemini-4285F4?style=flat&logo=googlegemini&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white)
-![Version](https://img.shields.io/badge/version-2.0.0-6D4AFF)
+Organize your job search, strengthen your resume, prepare for interviews, and turn everyday career activities into meaningful progress.
+
+[![Live Demo](https://img.shields.io/badge/Explore_Live_Demo-6D4AFF?style=for-the-badge)](https://careerquest-1b3cb.web.app/)
+![Version](https://img.shields.io/badge/Version-2.0.0-6D4AFF?style=for-the-badge)
+![Firebase Hosting](https://img.shields.io/badge/Deployed_on-Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
+
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black)
+![Google Gemini](https://img.shields.io/badge/Google_Gemini-4285F4?style=flat-square&logo=googlegemini&logoColor=white)
+
+[Overview](#about-careerquest) · [Features](#key-features) · [Tech Stack](#technology-stack) · [Architecture](#system-architecture) · [Getting Started](#getting-started)
+
+</div>
+
+---
 
 ## About CareerQuest
 
-Job searching often involves switching between job boards, spreadsheets, reminders, resumes, and AI tools. CareerQuest brings these activities into a single workspace so users can manage opportunities, understand their progress, and make informed decisions about their next career steps.
+Managing a job search often means juggling multiple job boards, spreadsheets, resumes, reminders, and AI tools. CareerQuest brings them together in one intuitive workspace.
 
-The original prototype was developed as part of **GDG DevFest Karachi 2026** on December 12, 2026. Following the event, the project was expanded into CareerQuest 2.0 with redesigned interfaces, additional AI workflows, secure persistence, automated tests, and performance optimizations. Version 2.0 was deployed on December 14, 2026.
+Designed for students, graduates, and job seekers, CareerQuest combines application tracking, AI-powered career guidance, resume improvement, actionable analytics, and gamified progress to make the career journey more organized and purposeful.
 
-## Key features
+> **One workspace for every step of your career journey — from discovering an opportunity to receiving an offer.**
 
-| Module | Capabilities |
-| --- | --- |
-| Overview | Application KPIs, activity trends, today's priorities, follow-up reminders, and career momentum |
-| Application management | Six-stage Kanban board (Saved, Applied, Screening, Interview, Offer, Rejected), search, filters, status history, and follow-ups |
-| Smart Job Import | Extract structured details from pasted job advertisements with Gemini; review and edit before saving |
-| AI Career Coach | Streaming responses, persistent conversations, cover letter assistance, interview preparation, follow-up drafting, skill gap analysis, learning roadmaps, and career strategy |
-| AI Resume Lab | PDF or text input, job-specific matching, general resume reviews, actionable suggestions, five AI improvement tools, saved analysis history, and downloadable PDF reports |
-| Advanced Analytics | Application trends, conversion metrics, source effectiveness, activity heatmaps, response-time estimates, application aging, and CSV/PDF reports |
-| Goals & Achievements | Eight career levels, XP, daily and weekly quests, streaks, achievement milestones, and progress history |
-| Career Calendar | Month, week, and agenda views for interviews, deadlines, and follow-ups, with ICS export |
-| Notification Center | In-app reminders, unread counts, read/dismiss controls, and notification preferences |
-| Settings & Data | Profile, goals, light/dark/system themes, privacy information, and personal CSV/JSON exports |
-| Guest Demo | Isolated fictional records, interactive workflows, and clearly labeled prerecorded AI examples without registration |
+### Explore the live application
 
-## Try CareerQuest
+Visit **[CareerQuest](https://careerquest-1b3cb.web.app/)** and select **Explore Interactive Demo** to experience the platform without creating an account.
 
-1. Visit [careerquest-1b3cb.web.app](https://careerquest-1b3cb.web.app/).
-2. Select **Explore Interactive Demo** to explore sample data without signing in.
-3. For live AI workflows and personal cloud persistence, sign in or create an account, subject to availability and usage limits.
+The guest workspace includes fictional applications and clearly labeled prerecorded AI examples. Sign in to access live AI functionality and save your personal career progress.
 
-Guest mode does not use live Gemini responses or write to Firestore. Sample outputs are explicitly labeled as demonstrations.
+## Key Features
 
-## Technology stack
+| Feature | What it offers |
+| :--- | :--- |
+| **Overview Dashboard** | Application KPIs, activity trends, today's priorities, follow-up reminders, and career momentum. |
+| **Application Management** | Six-stage Kanban board (Saved, Applied, Screening, Interview, Offer, Rejected), search, filters, status history, and follow-ups. |
+| **Smart Job Import** | Extract structured details from pasted job advertisements using Gemini; review and edit before saving. |
+| **AI Career Coach** | Streaming AI responses, persistent conversations, cover letter assistance, interview preparation, follow-up drafting, skill gap analysis, learning roadmaps, and career strategy. |
+| **AI Resume Lab** | PDF or text input, job-specific matching, general resume reviews, actionable suggestions, five AI improvement tools, saved analysis history, and downloadable PDF reports. |
+| **Advanced Analytics** | Application trends, conversion metrics, source effectiveness, activity heatmaps, response-time estimates, application aging, and CSV/PDF reports. |
+| **Goals & Achievements** | Eight career levels, XP, daily and weekly quests, streaks, achievement milestones, and progress history. |
+| **Career Calendar** | Month, week, and agenda views for interviews, deadlines, and follow-ups, with ICS export. |
+| **Notification Center** | In-app reminders, unread counts, read/dismiss controls, and notification preferences. |
+| **Settings & Data** | Profile, goals, light/dark/system themes, privacy information, and personal CSV/JSON exports. |
+| **Interactive Guest Demo** | Isolated fictional records, interactive workflows, and clearly labeled prerecorded AI examples without registration. |
+
+## Technology Stack
 
 | Layer | Technologies |
-| --- | --- |
+| :--- | :--- |
 | Frontend | React, JavaScript, Vite, Tailwind CSS |
 | Authentication | Firebase Authentication |
 | Database | Cloud Firestore |
-| Application attestation | Firebase App Check, reCAPTCHA Enterprise |
-| Artificial intelligence | Firebase AI Logic, Google Gemini |
-| Data visualization | Recharts |
-| Report generation | jsPDF, browser-generated CSV, JSON and ICS |
-| Testing and quality | Node.js test scripts, Firestore Emulator, oxlint |
+| AI Integration | Firebase AI Logic, Google Gemini |
+| Application Security | Firebase App Check, reCAPTCHA Enterprise |
+| Data Visualization | Recharts |
+| Reports & Exports | jsPDF, CSV, JSON, iCalendar (ICS) |
+| Testing | Node.js test scripts, Firestore Emulator, oxlint |
 | Deployment | Firebase Hosting |
 
-## System architecture
+## System Architecture
+
+CareerQuest uses a modular React architecture with Firebase-managed authentication and cloud persistence. A dedicated AI service layer handles Gemini requests, while the isolated guest adapter provides an interactive demonstration without accessing account data or invoking live AI services.
 
 ```mermaid
 flowchart TD
-    H[Firebase Hosting] --> UI[React SPA]
-    UI --> C[Application context and services]
-    C --> G[Guest demo adapter]
-    G --> L[Isolated browser storage]
-    G --> S[Prerecorded AI samples]
+    H[Firebase Hosting] --> UI[React Application]
+    UI --> C[Application Context and Services]
+    C --> G[Guest Demo Adapter]
+    G --> L[Isolated Browser Storage]
+    G --> S[Prerecorded AI Samples]
     C --> A[Firebase Authentication]
     C --> F[Cloud Firestore]
-    C --> AI[AI service layer]
-    C --> R[Local report and data exports]
+    C --> AI[AI Service Layer]
+    C --> R[Local Reports and Exports]
     AC[Firebase App Check] --> AI
     AI --> FL[Firebase AI Logic]
     FL --> M[Google Gemini]
-    F --> U[User-scoped documents]
+    F --> U[User-scoped Documents]
+
+    classDef primary fill:#6D4AFF,stroke:#6D4AFF,color:#fff
+    class UI,C primary
 ```
 
-Authenticated users access their own records through Firestore security rules. The AI service layer validates structured responses and manages request errors, cancellation, and stale responses. Guest data is handled separately from authenticated account data.
-
-### Firestore data model
-
-```text
-users/{uid}
-  applications/{applicationId}
-  conversations/{conversationId}
-    messages/{messageId}
-  resumeAnalyses/{analysisId}
-  gamificationEvents/{eventId}
-```
-
-Profile and preference information is stored in the user document. Calendar events and most analytics are derived from existing records rather than maintaining separate databases.
-
-## Getting started
+## Getting Started
 
 ### Prerequisites
 
-- A Node.js version compatible with the project's installed Vite version, and npm
-- A Firebase project for development
-- Firebase CLI and Java 21 for local Firestore emulator testing
+- Node.js and npm (use a Node.js version compatible with the installed Vite version)
+- A Firebase project for local development
+- Firebase CLI and Java 21 for Firestore emulator tests
 
 ### 1. Clone the repository
 
@@ -108,55 +111,59 @@ npm ci
 
 ### 2. Configure Firebase
 
-Use your own development Firebase project rather than the production project's database.
+Create your own Firebase development project and configure:
 
-- Enable the required Firebase Authentication providers.
-- Create a Cloud Firestore database and configure the included `firestore.rules`.
-- Set up Firebase AI Logic with a supported Gemini model compatible with the application's configuration.
-- Configure Firebase App Check with a score-based reCAPTCHA Enterprise key for web.
-- Authorize your intended authentication and App Check domains.
+- Firebase Authentication with the required sign-in providers.
+- Cloud Firestore using the included `firestore.rules`.
+- Firebase AI Logic with a compatible Gemini model.
+- Firebase App Check using reCAPTCHA Enterprise.
+- Authorized domains for authentication and App Check.
 
-Copy the repository's environment template to `.env.local` and fill in the required values.
-
-PowerShell:
-
-```powershell
-Copy-Item .env.example .env.local
-```
-
-macOS / Linux:
+Copy the environment template:
 
 ```bash
+# macOS / Linux
 cp .env.example .env.local
 ```
 
-Refer to `.env.example` and the source configuration for the exact environment variables. Firebase web configuration is intended for client use; private credentials and App Check debug tokens must never be committed. Register a development debug token privately if local App Check requires it.
+```powershell
+# Windows PowerShell
+Copy-Item .env.example .env.local
+```
 
-### 3. Start the development server
+Populate `.env.local` using the variables documented in `.env.example`. If required for local App Check, register the SDK-generated debug token privately in Firebase. Never commit debug tokens or private credentials.
+
+### 3. Run locally
 
 ```bash
 npm run dev
 ```
 
-Open the local URL printed by Vite.
+Open the local URL displayed in your terminal.
 
-## Automated testing
-
-The repository includes portable tests covering AI services, Career Coach, Resume Lab, analytics, gamification, additional features, regression scenarios, and Firestore security.
+### 4. Create a production build
 
 ```bash
-npm run lint
-npm run test
-npm run test:rules
-npm run audit:deps
 npm run build
 ```
 
-The Firestore security tests require the Firebase Emulator and a compatible Java runtime. Use an emulator or dedicated development project for testing; do not perform destructive tests against production data.
+The optimized production output is generated in `dist/`.
 
-## Project structure
+## Automated Testing
 
-Key directories and files:
+CareerQuest includes portable tests for AI services, Career Coach, Resume Lab, analytics, gamification, application utilities, regression scenarios, and Firestore security rules.
+
+| Command | Purpose |
+| :--- | :--- |
+| `npm run test` | Run unit and regression tests |
+| `npm run test:rules` | Run Firestore emulator security tests |
+| `npm run lint` | Check code quality |
+| `npm run audit:deps` | Audit dependencies |
+| `npm run build` | Validate the production build |
+
+Run security tests against the emulator rather than live production data.
+
+## Project Structure
 
 ```text
 CareerQuest/
@@ -166,88 +173,46 @@ CareerQuest/
 │   ├── config/              # Centralized configuration
 │   ├── context/             # Authentication and application state
 │   ├── data/                # Static and demonstration data
-│   ├── hooks/               # React hooks
-│   ├── layouts/             # Application layout and navigation
+│   ├── hooks/               # Custom React hooks
+│   ├── layouts/             # Navigation and application layout
 │   ├── pages/               # Feature pages
 │   └── services/            # AI, persistence, analytics and exports
 ├── tests/                   # Unit, regression and security tests
-├── firestore.rules          # Firestore access rules
+├── firestore.rules          # Database access rules
 ├── firebase.json            # Firebase configuration
 ├── vite.config.js           # Build configuration
 ├── .env.example             # Environment template
 └── README.md
 ```
 
-## Engineering highlights
+## Security & Privacy
 
-The CareerQuest 2.0 release candidate reported the following results:
+- **User-scoped access:** Firestore security rules restrict account data to its authenticated owner.
+- **Application attestation:** Firebase App Check and reCAPTCHA Enterprise protect supported service requests.
+- **Guest isolation:** Demo data remains separate from authenticated records, and guest AI examples do not trigger live Gemini requests.
+- **Resume privacy:** Original PDFs and complete resume text are not automatically saved to Firestore. Submitted content is processed by Gemini, and users explicitly choose whether to save analysis reports.
+- **AI validation:** Structured responses are validated and presented for user review. Compatibility scores are AI-generated estimates rather than employer ATS results.
+- **Data portability:** PDF, CSV, JSON, and ICS files are generated locally in the browser.
 
-| Verification | Result |
-| --- | --- |
-| Unit tests | 42/42 passed |
-| Firestore emulator security tests | 11/11 passed |
-| Lint | 0 warnings and 0 errors across 101 files |
-| Dependency audit | 0 vulnerabilities reported at release |
-| Production guest smoke testing | 0 console errors reported |
-| Guest isolation | No Firestore, authentication API or Gemini calls observed in the production guest walkthrough |
+## Project Origins & Acknowledgements
 
-### Performance optimization
+CareerQuest began as a prototype at **GDG DevFest Karachi 2026** on December 12, 2026. Following the event, the project evolved into CareerQuest 2.0 with expanded AI functionality, a redesigned user experience, and additional career management tools. Version 2.0 was deployed on December 14, 2026.
 
-Route-level lazy loading reduced the initial JavaScript entry bundle:
-
-| Metric | Before | After |
-| --- | ---: | ---: |
-| Entry JavaScript | 2,230.07 kB | 244.89 kB |
-| Gzip entry JavaScript | 636.80 kB | 67.22 kB |
-
-This represents approximately **89% reduction in entry bundle size**, not an equivalent measured improvement in page-load speed. Additional feature and vendor chunks are loaded as needed.
-
-The release was also smoke-tested on mobile and desktop, with separate guest-mode responsive checks from 320 px to 1280 px. The automated and smoke-test results are not a claim of exhaustive authenticated end-to-end coverage.
-
-## Security and privacy
-
-- User-scoped Firestore rules restrict access to personal application records, conversations, reports, and progression data.
-- Firebase App Check provides application attestation for supported services, including AI requests.
-- Guest mode is isolated from authenticated data and uses prerecorded AI examples.
-- Original resume PDFs and complete resume text are not automatically saved to Firestore. Resume content submitted for analysis is processed by Gemini.
-- Analysis history is saved explicitly by the user.
-- AI-generated outputs are validated and presented for user review.
-- Reports and export files are generated locally in the browser.
-- Production bundles were checked for debug-token assignments and common private credential patterns.
-
-App Check and client-side validation are not substitutes for comprehensive authorization, abuse controls, or trusted server-side validation.
-
-## Known limitations
-
-- Resume compatibility scores are AI-generated estimates, not actual employer ATS scores.
-- Historical analytics depend on recorded application events. Status-based response proxies and missing timestamps can limit accuracy.
-- Gamification is personal and client-side; XP is not independently server-verified.
-- Notifications are evaluated while the application is active, not delivered as background push or email reminders.
-- Full account deletion, including recursive Firestore cleanup and Firebase Authentication deletion, remains deferred. Individual record deletion and data export are available.
-- AI usage depends on configured service availability and quotas.
-
-## Future roadmap
-
-- Reliable complete account and associated data deletion
-- Stronger AI usage controls and monitoring
-- Additional authenticated end-to-end test coverage
-- Optional external calendar synchronization
-- Continued accessibility and performance improvements
-
-## Project origins and acknowledgements
-
-CareerQuest originated at GDG DevFest Karachi 2026 and evolved through subsequent post-event development into version 2.0.
-
-Acknowledgements to the original project collaborators, event organizers, the Google Developer Groups community, and the open-source projects that make CareerQuest possible.
+Special thanks to the original project collaborators, the GDG DevFest Karachi organizers, the Google Developer Groups community, and the open-source communities behind the technologies used in CareerQuest.
 
 ## Author
 
-**Syed Ali Sultan**
+**Syed Ali Sultan**  
+Software Engineering student · University of Karachi
 
-Software Engineering student | University of Karachi
-
-[GitHub](https://github.com/alishah18105) · [Live application](https://careerquest-1b3cb.web.app/)
+[GitHub](https://github.com/alishah18105) · [CareerQuest Live](https://careerquest-1b3cb.web.app/)
 
 ---
 
+<div align="center">
+
 **CareerQuest — Track. Improve. Achieve.**
+
+Your next career move starts here.
+
+</div>
